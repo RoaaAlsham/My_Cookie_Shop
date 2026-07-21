@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin Products — My Cookie Shop{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<h1>Manage products</h1>
+
+<section class="admin-panel">
+  <h2>Add product</h2>
+  <form action="{{ url_for('admin_products') }}" method="post" class="form-grid">
+    <label>Name <input type="text" name="name" required></label>
+    <label>Category <input type="text" name="category" value="Cookies"></label>
+    <label>Price <input type="number" name="price" step="0.01" min="0.01" required></label>
+    <label>Stock <input type="number" name="stock" value="50" min="0"></label>
+    <label class="full">Description <textarea name="description" rows="2" required></textarea></label>
+    <label class="full">Image URL <input type="text" name="image_url" value="/static/images/placeholder.svg"></label>
+    <button type="submit" class="btn">Add product</button>
+  </form>
+</section>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for product in products %}
+    <tr>
+      <td>{{ product.id }}</td>
+      <td colspan="5">
+        <form action="{{ url_for('admin_product_edit', product_id=product.id) }}" method="post" class="inline-edit">
+          <input type="text" name="name" value="{{ product.name }}">
+          <input type="text" name="category" value="{{ product.category }}">
+          <input type="number" name="price" step="0.01" value="{{ product.price }}">
+          <input type="number" name="stock" value="{{ product.stock }}">
+          <input type="hidden" name="description" value="{{ product.description }}">
+          <input type="hidden" name="image_url" value="{{ product.image_url }}">
+          <button type="submit" class="btn btn-small">Save</button>
+          <button formaction="{{ url_for('admin_product_delete', product_id=product.id) }}" formmethod="post" class="btn btn-small btn-danger" onclick="return confirm('Delete this product?')">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Orders — My Cookie Shop{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<h1>Orders</h1>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Update</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td><a href="{{ url_for('order_detail', order_id=order.id) }}">#{{ order.id }}</a></td>
+      <td>{{ order.user.username if order.user else order.user_id }}</td>
+      <td>${{ '%.2f'|format(order.total) }}</td>
+      <td>{{ order.status }}</td>
+      <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        <form action="{{ url_for('admin_order_status', order_id=order.id) }}" method="post" class="inline-form">
+          <select name="status">
+            {% for status in ['pending', 'completed', 'shipped', 'cancelled'] %}
+              <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-small">Set</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

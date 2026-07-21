@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Cookie placeholder">
+  <rect width="400" height="400" fill="#efe6db"/>
+  <circle cx="200" cy="200" r="120" fill="#c48a3a"/>
+  <circle cx="150" cy="160" r="14" fill="#5c3a1a"/>
+  <circle cx="230" cy="150" r="12" fill="#5c3a1a"/>
+  <circle cx="180" cy="220" r="16" fill="#5c3a1a"/>
+  <circle cx="250" cy="230" r="11" fill="#5c3a1a"/>
+  <circle cx="160" cy="260" r="10" fill="#5c3a1a"/>
+  <circle cx="220" cy="190" r="9" fill="#5c3a1a"/>
+</svg>

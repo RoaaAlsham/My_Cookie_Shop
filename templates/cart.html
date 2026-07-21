@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Cart — My Cookie Shop{% endblock %}
+
+{% block content %}
+<h1>Your cart</h1>
+
+{% if items %}
+<form action="{{ url_for('cart_update') }}" method="post">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product, quantity in items %}
+      <tr>
+        <td><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></td>
+        <td>${{ '%.2f'|format(product.price) }}</td>
+        <td>
+          <input type="number" name="qty_{{ product.id }}" value="{{ quantity }}" min="0" class="qty-input">
+        </td>
+        <td>${{ '%.2f'|format(product.price * quantity) }}</td>
+        <td>
+          <button formaction="{{ url_for('cart_remove', product_id=product.id) }}" formmethod="post" class="btn btn-small btn-muted">Remove</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="cart-actions">
+    <p class="cart-total">Total: <strong>${{ '%.2f'|format(total) }}</strong></p>
+    <button type="submit" class="btn btn-muted">Update cart</button>
+    <a class="btn" href="{{ url_for('checkout') }}">Proceed to checkout</a>
+  </div>
+</form>
+{% else %}
+<p>Your cart is empty. <a href="{{ url_for('home') }}">Browse cookies</a>.</p>
+{% endif %}
+{% endblock %}

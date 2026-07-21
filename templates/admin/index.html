@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin — My Cookie Shop{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<h1>Admin dashboard</h1>
+
+<div class="stats-row">
+  <div class="stat"><span class="stat-value">{{ stats.users }}</span><span class="stat-label">Users</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.products }}</span><span class="stat-label">Products</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.orders }}</span><span class="stat-label">Orders</span></div>
+  <div class="stat"><span class="stat-value">${{ '%.2f'|format(stats.revenue) }}</span><span class="stat-label">Revenue</span></div>
+</div>
+
+<h2>Recent orders</h2>
+{% if recent_orders %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in recent_orders %}
+    <tr>
+      <td><a href="{{ url_for('order_detail', order_id=order.id) }}">#{{ order.id }}</a></td>
+      <td>{{ order.user.username if order.user else order.user_id }}</td>
+      <td>${{ '%.2f'|format(order.total) }}</td>
+      <td>{{ order.status }}</td>
+      <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+{% endblock %}

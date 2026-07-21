@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}My Cookie Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home') }}">My Cookie Shop</a>
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">Shop</a>
+        <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+        {% if current_user %}
+          <a href="{{ url_for('profile') }}">Profile</a>
+          {% if current_user.is_admin() %}
+            <a href="{{ url_for('admin_index') }}">Admin</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-list">
+          {% for category, message in messages %}
+            <li class="flash flash-{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>My Cookie Shop &mdash; security testing practice target (not for production).</p>
+    </div>
+  </footer>
+</body>
+</html>

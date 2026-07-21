@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Shop — My Cookie Shop{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <h1>Fresh cookies, baked daily</h1>
+  <p>Browse our selection and fill your cart. Mock checkout — no real payments.</p>
+</section>
+
+{% if categories %}
+<nav class="category-bar">
+  <a href="{{ url_for('home') }}" class="{% if not selected_category %}active{% endif %}">All</a>
+  {% for cat in categories %}
+    <a href="{{ url_for('home', category=cat) }}" class="{% if selected_category == cat %}active{% endif %}">{{ cat }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+<div class="product-grid">
+  {% for product in products %}
+    <article class="product-card">
+      <a href="{{ url_for('product_detail', product_id=product.id) }}">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        <h2>{{ product.name }}</h2>
+      </a>
+      <p class="meta">{{ product.category }} · ${{ '%.2f'|format(product.price) }}</p>
+      <p class="desc">{{ product.description[:90] }}{% if product.description|length > 90 %}…{% endif %}</p>
+      <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post" class="inline-form">
+        <input type="hidden" name="next" value="{{ url_for('home') }}">
+        <button type="submit" class="btn">Add to cart</button>
+      </form>
+    </article>
+  {% else %}
+    <p>No products found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Checkout — My Cookie Shop{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+<p class="note">Mock payment only — no real charges are made.</p>
+
+<div class="checkout-layout">
+  <section>
+    <h2>Order summary</h2>
+    <ul class="summary-list">
+      {% for product, quantity in items %}
+        <li>{{ product.name }} × {{ quantity }} — ${{ '%.2f'|format(product.price * quantity) }}</li>
+      {% endfor %}
+    </ul>
+    <p class="cart-total">Total: <strong>${{ '%.2f'|format(total) }}</strong></p>
+  </section>
+
+  <section>
+    <h2>Shipping &amp; payment</h2>
+    <form action="{{ url_for('checkout') }}" method="post" class="form-stack">
+      <label>
+        Full name
+        <input type="text" name="shipping_name" value="{{ user.full_name or '' }}" required>
+      </label>
+      <label>
+        Address
+        <input type="text" name="shipping_address" value="{{ user.address or '' }}" required>
+      </label>
+      <label>
+        City
+        <input type="text" name="shipping_city" value="Cookietown" required>
+      </label>
+      <label>
+        ZIP / Postal code
+        <input type="text" name="shipping_zip" value="10001" required>
+      </label>
+      <label>
+        Payment method
+        <select name="payment_method">
+          <option value="mock_card">Mock credit card</option>
+          <option value="mock_paypal">Mock PayPal</option>
+        </select>
+      </label>
+      <fieldset class="mock-card">
+        <legend>Card details (ignored)</legend>
+        <label>Card number <input type="text" name="card_number" placeholder="4111 1111 1111 1111"></label>
+        <label>Expiry <input type="text" name="card_expiry" placeholder="12/30"></label>
+        <label>CVC <input type="text" name="card_cvc" placeholder="123"></label>
+      </fieldset>
+      <button type="submit" class="btn">Place order</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} — My Cookie Shop{% endblock %}
+
+{% block content %}
+<h1>Order #{{ order.id }}</h1>
+<p>
+  Placed {{ order.created_at.strftime('%Y-%m-%d %H:%M') }} ·
+  Status: <strong>{{ order.status }}</strong> ·
+  Payment: {{ order.payment_method }}
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Price</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in order.items %}
+    <tr>
+      <td>
+        {% if item.product %}
+          <a href="{{ url_for('product_detail', product_id=item.product_id) }}">{{ item.product.name }}</a>
+        {% else %}
+          Product #{{ item.product_id }}
+        {% endif %}
+      </td>
+      <td>{{ item.quantity }}</td>
+      <td>${{ '%.2f'|format(item.price) }}</td>
+      <td>${{ '%.2f'|format(item.price * item.quantity) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p class="cart-total">Total: <strong>${{ '%.2f'|format(order.total) }}</strong></p>
+
+<section class="shipping-box">
+  <h2>Shipping</h2>
+  <p>
+    {{ order.shipping_name }}<br>
+    {{ order.shipping_address }}<br>
+    {{ order.shipping_city }}, {{ order.shipping_zip }}
+  </p>
+</section>
+
+<p><a href="{{ url_for('profile') }}">&larr; Back to profile</a></p>
+{% endblock %}
