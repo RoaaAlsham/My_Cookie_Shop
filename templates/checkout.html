@@ -19,6 +19,7 @@
   <section>
     <h2>Shipping &amp; payment</h2>
     <form action="{{ url_for('checkout') }}" method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>
         Full name
         <input type="text" name="shipping_name" value="{{ user.full_name or '' }}" required>

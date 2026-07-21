@@ -5,6 +5,7 @@
 <div class="auth-box">
   <h1>Create account</h1>
   <form action="{{ url_for('register') }}" method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>
       Username
       <input type="text" name="username" required autofocus>

@@ -9,6 +9,7 @@
 <section class="admin-panel">
   <h2>Add product</h2>
   <form action="{{ url_for('admin_products') }}" method="post" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>Name <input type="text" name="name" required></label>
     <label>Category <input type="text" name="category" value="Cookies"></label>
     <label>Price <input type="number" name="price" step="0.01" min="0.01" required></label>
@@ -36,6 +37,7 @@
       <td>{{ product.id }}</td>
       <td colspan="5">
         <form action="{{ url_for('admin_product_edit', product_id=product.id) }}" method="post" class="inline-edit">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="text" name="name" value="{{ product.name }}">
           <input type="text" name="category" value="{{ product.category }}">
           <input type="number" name="price" step="0.01" value="{{ product.price }}">

@@ -3,5 +3,9 @@ __pycache__/
 *.pyc
 instance/
 *.db
+.flask_session/
 .env
 .DS_Store
+.pytest_cache/
+htmlcov/
+.coverage

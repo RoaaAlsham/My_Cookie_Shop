@@ -14,6 +14,7 @@
     <p class="stock">In stock: {{ product.stock }}</p>
 
     <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post" class="add-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>
         Quantity
         <input type="number" name="quantity" value="1" min="1" max="{{ product.stock or 99 }}">

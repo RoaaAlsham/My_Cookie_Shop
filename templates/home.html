@@ -26,6 +26,7 @@
       <p class="meta">{{ product.category }} · ${{ '%.2f'|format(product.price) }}</p>
       <p class="desc">{{ product.description[:90] }}{% if product.description|length > 90 %}…{% endif %}</p>
       <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="next" value="{{ url_for('home') }}">
         <button type="submit" class="btn">Add to cart</button>
       </form>

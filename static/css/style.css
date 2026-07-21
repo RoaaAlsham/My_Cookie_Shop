@@ -85,6 +85,24 @@ main.container {
   text-decoration: underline;
 }
 
+.nav-logout {
+  margin: 0;
+}
+
+.nav-logout .linkish {
+  background: none;
+  border: none;
+  color: #f3e8dc;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-logout .linkish:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 1rem 0;

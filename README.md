@@ -1,12 +1,25 @@
 # My Cookie Shop
 
-Basic e-commerce mock app for **security testing practice**.
+E-commerce mock app for **security testing practice**.
 
 Stack: Python / Flask / Jinja2 / SQLite
 
-> Intentionally simple. Do not treat this as a production application.
+## Branches
 
-## Setup
+| Branch | Purpose |
+|--------|---------|
+| `vulnerable` | Intentionally insecure baseline for local practice only |
+| `patched` | Hardened teaching baseline (this branch) |
+
+`patched` is a learning reference, **not** a claim of production certification.
+
+```bash
+git checkout vulnerable   # practice target
+git checkout patched      # hardened version
+git diff vulnerable...patched
+```
+
+## Setup (patched)
 
 ```bash
 python -m venv .venv
@@ -18,11 +31,29 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
+copy .env.example .env      # Windows
+# cp .env.example .env      # macOS / Linux
+```
+
+Edit `.env` and set a strong `SECRET_KEY`, for example:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Then:
+
+```bash
 python seed.py
 python app.py
 ```
 
 Open http://127.0.0.1:5000
+
+### Local HTTP vs HTTPS cookies
+
+- Default: `SESSION_COOKIE_SECURE=0` so the session cookie works on local HTTP.
+- Behind HTTPS, set `SESSION_COOKIE_SECURE=1` in `.env`.
 
 ## Sample accounts
 
@@ -32,26 +63,39 @@ Open http://127.0.0.1:5000
 | alice    | password123  | customer |
 | bob      | password123  | customer |
 | carol    | password123  | customer |
-| dave     | letmein      | customer |
+| dave     | letmein12    | customer |
 
-## Pages
+Passwords are stored as Werkzeug hashes (not plaintext).
 
-- `/` — product listing
-- `/product/<id>` — product detail
-- `/cart` — shopping cart
-- `/checkout` — mock checkout (login required)
-- `/login`, `/register` — authentication
-- `/profile` — profile + order history
-- `/admin` — admin dashboard (admin role only)
+## Security controls on `patched`
+
+- Opaque server-side sessions (SQLite via Flask-Session)
+- HttpOnly + SameSite=Lax cookies, bounded lifetime
+- CSRF protection on all state-changing forms
+- Password hashing + generic login errors
+- Login/register rate limiting
+- Safe redirect validation
+- Input validation / allowlists for business fields
+- Checkout totals from database prices + stock checks
+- Security response headers (CSP, frame denial, nosniff, etc.)
+- Mock card fields are never persisted
+
+## Tests
+
+```bash
+pytest -q
+```
 
 ## Project layout
 
 ```
-app.py              Flask routes
+app.py              Flask app factory + routes
 models.py           SQLAlchemy models
-seed.py             Reset DB + sample data
-templates/          Jinja2 templates
+seed.py             Reset DB + sample data (hashed passwords)
+tests/              Security regression tests
+templates/          Jinja2 templates (CSRF-aware)
 static/             CSS + placeholder images
+.env.example        Non-secret configuration template
 instance/           SQLite DB (created at runtime)
 ```
 

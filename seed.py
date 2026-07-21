@@ -1,5 +1,15 @@
 """Seed the SQLite database with sample users and products."""
 
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Ensure seed can import the app when .env is present.
+if not os.environ.get("SECRET_KEY"):
+    raise SystemExit("SECRET_KEY is required. Copy .env.example to .env first.")
+
 from app import app
 from models import Order, OrderItem, Product, User, db
 
@@ -40,7 +50,7 @@ SAMPLE_USERS = [
     {
         "username": "dave",
         "email": "dave@example.com",
-        "password": "letmein",
+        "password": "letmein12",
         "role": "customer",
         "full_name": "Dave Sprinkle",
         "address": "3 Flour Court",
@@ -177,14 +187,16 @@ def seed():
         db.create_all()
 
         for user_data in SAMPLE_USERS:
-            db.session.add(User(**user_data))
+            password = user_data.pop("password")
+            user = User(**user_data)
+            user.set_password(password)
+            db.session.add(user)
 
         for product_data in SAMPLE_PRODUCTS:
             db.session.add(Product(**product_data))
 
         db.session.commit()
 
-        # Sample order for alice so order history is not empty
         alice = User.query.filter_by(username="alice").first()
         cookie = Product.query.filter_by(name="Classic Chocolate Chip").first()
         fudge = Product.query.filter_by(name="Double Chocolate Fudge").first()
@@ -210,7 +222,7 @@ def seed():
         )
         db.session.commit()
 
-        print("Database seeded successfully.")
+        print("Database seeded successfully (passwords hashed).")
         print(f"  Users: {User.query.count()}")
         print(f"  Products: {Product.query.count()}")
         print(f"  Orders: {Order.query.count()}")
@@ -220,7 +232,7 @@ def seed():
         print("  alice / password123  (customer)")
         print("  bob / password123  (customer)")
         print("  carol / password123  (customer)")
-        print("  dave / letmein  (customer)")
+        print("  dave / letmein12  (customer)")
 
 
 if __name__ == "__main__":

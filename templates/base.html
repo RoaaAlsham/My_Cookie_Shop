@@ -18,7 +18,10 @@
           {% if current_user.is_admin() %}
             <a href="{{ url_for('admin_index') }}">Admin</a>
           {% endif %}
-          <a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a>
+          <form action="{{ url_for('logout') }}" method="post" class="inline-form nav-logout">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="linkish">Logout ({{ current_user.username }})</button>
+          </form>
         {% else %}
           <a href="{{ url_for('login') }}">Login</a>
           <a href="{{ url_for('register') }}">Register</a>
@@ -43,7 +46,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>My Cookie Shop &mdash; security testing practice target (not for production).</p>
+      <p>My Cookie Shop &mdash; hardened teaching baseline (patched branch).</p>
     </div>
   </footer>
 </body>

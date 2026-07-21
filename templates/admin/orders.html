@@ -27,6 +27,7 @@
       <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
       <td>
         <form action="{{ url_for('admin_order_status', order_id=order.id) }}" method="post" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <select name="status">
             {% for status in ['pending', 'completed', 'shipped', 'cancelled'] %}
               <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
